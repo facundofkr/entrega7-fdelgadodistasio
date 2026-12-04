@@ -1,140 +1,130 @@
-// Arreglo base de estudiantes evaluados
-const estudiantesEvaluados = ["Ana", "Bruno", "Carla", "Diego", "Elena"];
+// Arreglo base de historial reciente de instrumentos
+const historialInstrumentos = ["Batería", "Bajo", "Guitarra", "Violín", "Accesorios"];
 
-// Definición de la clase Estudiante
-class Estudiante {
-    constructor(id, nombre, materia, cantidadExamenes, sumaNotas) {
+// Definición de la clase Instrumento
+class Instrumento {
+    constructor(id, nombre, categoria, precio, stock) {
         this.id = id;
         this.nombre = nombre;
-        this.materia = materia;
-        this.cantidadExamenes = cantidadExamenes;
-        this.sumaNotas = sumaNotas;
-        this.promedio = 0;
-        this.condicion = "Sin evaluar";
+        this.categoria = categoria;
+        this.precio = precio;
+        this.stock = stock;
+        this.estadoStock = "Sin evaluar";
     }
 
-    calcularEvaluacion() {
-        this.promedio = calcularPromedio(this.sumaNotas, this.cantidadExamenes);
-        this.condicion = evaluarCondicion(this.promedio);
+    actualizarEstadoStock() {
+        this.estadoStock = evaluarEstadoStock(this.stock);
     }
 
-    agregarExamenes(cantidadNueva, sumaNueva) {
-        this.cantidadExamenes += cantidadNueva;
-        this.sumaNotas += sumaNueva;
-        this.calcularEvaluacion();
+    agregarStock(cantidadNueva) {
+        this.stock += cantidadNueva;
+        this.actualizarEstadoStock();
+    }
+
+    descontarStock(cantidad) {
+        if (this.stock < cantidad) {
+            return false;
+        }
+
+        this.stock -= cantidad;
+        this.actualizarEstadoStock();
+        return true;
     }
 
     obtenerResumen() {
         return (
             "ID: " + this.id +
-            " | Estudiante: " + this.nombre +
-            " | Materia: " + this.materia +
-            " | Exámenes: " + this.cantidadExamenes +
-            " | Promedio: " + this.promedio.toFixed(2) +
-            " | Condición: " + this.condicion
+            " | Instrumento: " + this.nombre +
+            " | Categoría: " + this.categoria +
+            " | Precio: " + formatearPrecio(this.precio) +
+            " | Stock: " + this.stock +
+            " | Estado: " + this.estadoStock
         );
     }
 }
 
 // Funciones auxiliares, validaciones y cálculos
-function obtenerMateria(opcionMateria) {
-    let materia = "";
+function obtenerCategoria(opcionCategoria) {
+    let categoria = "";
 
-    switch (opcionMateria) {
+    switch (opcionCategoria) {
         case 1:
-            materia = "Matemática";
+            categoria = "Batería";
             break;
         case 2:
-            materia = "Programación";
+            categoria = "Bajo";
             break;
         case 3:
-            materia = "Historia";
+            categoria = "Guitarra";
             break;
         case 4:
-            materia = "Inglés";
+            categoria = "Violín";
             break;
         default:
-            materia = "Materia general";
+            categoria = "Instrumento general";
             break;
     }
 
-    return materia;
+    return categoria;
 }
 
-const calcularPromedio = (sumaTotal, cantidad) => sumaTotal / cantidad;
+const formatearPrecio = (monto) => "$" + monto.toLocaleString("es-AR");
 
-const evaluarCondicion = (promedio) => {
-    if (promedio >= 7) {
-        return "Promocionado";
-    } else if (promedio >= 4) {
-        return "Aprobado (rinde final)";
+const evaluarEstadoStock = (stock) => {
+    if (stock >= 5) {
+        return "Disponible";
+    } else if (stock >= 1) {
+        return "Últimas unidades";
     } else {
-        return "Desaprobado";
+        return "Sin stock";
     }
 };
 
-const obtenerClaseCondicion = (condicion) => {
-    if (condicion === "Promocionado") {
-        return "estado-promocionado";
-    } else if (condicion === "Aprobado (rinde final)") {
-        return "estado-aprobado";
+const obtenerClaseEstado = (estadoStock) => {
+    if (estadoStock === "Disponible") {
+        return "estado-disponible";
+    } else if (estadoStock === "Últimas unidades") {
+        return "estado-pocas";
     } else {
-        return "estado-desaprobado";
+        return "estado-agotado";
     }
 };
 
-const parsearNotas = (textoNotas) => {
-    const partes = textoNotas.split(",");
-    let sumaNotas = 0;
-    let cantidadExamenes = 0;
-    let notasValidas = true;
-
-    for (let i = 0; i < partes.length && notasValidas; i++) {
-        const valorLimpio = partes[i].trim();
-        const numero = Number(valorLimpio);
-
-        if (valorLimpio === "" || isNaN(numero) || numero % 1 !== 0 || numero < 1 || numero > 10) {
-            notasValidas = false;
-        } else {
-            sumaNotas += numero;
-            cantidadExamenes++;
-        }
-    }
-
-    if (!notasValidas || cantidadExamenes === 0 || cantidadExamenes > 10) {
-        return null;
-    }
-
-    return { cantidadExamenes, sumaNotas };
-};
-
-const buscarEstudianteObjeto = (listaObjetos, nombreBuscado) =>
-    listaObjetos.find((estudiante) => estudiante.nombre.toLowerCase() === nombreBuscado.toLowerCase()) || null;
+const buscarInstrumentoObjeto = (listaObjetos, nombreBuscado) =>
+    listaObjetos.find((instrumento) => instrumento.nombre.toLowerCase() === nombreBuscado.toLowerCase()) || null;
 
 // Instanciación inicial de objetos con new y spread operator
-const estudianteUno = new Estudiante(1, "Ana", "Matemática", 2, 16);
-const estudianteDos = new Estudiante(2, "Bruno", "Programación", 2, 11);
-const estudianteTres = new Estudiante(3, "Carla", "Historia", 2, 6);
+const instrumentoUno = new Instrumento(1, "Batería Electrónica Pro", "Batería", 850000, 4);
+const instrumentoDos = new Instrumento(2, "Bajo Eléctrico 4 Cuerdas", "Bajo", 420000, 6);
+const instrumentoTres = new Instrumento(3, "Guitarra Eléctrica Strat", "Guitarra", 510000, 3);
+const instrumentoCuatro = new Instrumento(4, "Violín Acústico 4/4", "Violín", 290000, 5);
 
-estudianteUno.calcularEvaluacion();
-estudianteDos.calcularEvaluacion();
-estudianteTres.calcularEvaluacion();
+instrumentoUno.actualizarEstadoStock();
+instrumentoDos.actualizarEstadoStock();
+instrumentoTres.actualizarEstadoStock();
+instrumentoCuatro.actualizarEstadoStock();
 
-const registrosIniciales = [estudianteUno, estudianteDos, estudianteTres];
-const estudiantesObjetos = [...registrosIniciales];
-let proximoId = estudiantesObjetos.length + 1;
+const registrosIniciales = [instrumentoUno, instrumentoDos, instrumentoTres, instrumentoCuatro];
+const catalogoInstrumentos = [...registrosIniciales];
+const carritoCompras = [];
+let proximoId = catalogoInstrumentos.length + 1;
 
 // Selección de elementos del DOM
-const formularioEstudiante = document.getElementById("formulario-estudiante");
+const formularioInstrumento = document.getElementById("formulario-instrumento");
 const inputNombre = document.querySelector("#input-nombre");
-const selectMateria = document.querySelector("#select-materia");
-const inputNotas = document.querySelector("#input-notas");
+const selectCategoria = document.querySelector("#select-categoria");
+const inputPrecio = document.querySelector("#input-precio");
+const inputStock = document.querySelector("#input-stock");
 const mensajeFeedback = document.getElementById("mensaje-feedback");
 const panelEstadisticas = document.getElementById("panel-estadisticas");
 const inputBusqueda = document.getElementById("input-busqueda");
-const inputPromedioMinimo = document.getElementById("input-promedio-minimo");
+const inputPrecioMaximo = document.getElementById("input-precio-maximo");
 const btnLimpiarFiltros = document.getElementById("btn-limpiar-filtros");
-const contenedorEstudiantes = document.getElementById("contenedor-estudiantes");
+const contenedorInstrumentos = document.getElementById("contenedor-instrumentos");
+const contenedorCarrito = document.getElementById("contenedor-carrito");
+const resumenCarrito = document.getElementById("resumen-carrito");
+const btnFinalizarCompra = document.getElementById("btn-finalizar-compra");
+const btnVaciarCarrito = document.getElementById("btn-vaciar-carrito");
 const listaHistorial = document.getElementById("lista-historial");
 
 // Funciones de feedback visual y renderizado dinámico
@@ -143,281 +133,423 @@ function mostrarFeedback(texto, tipo) {
     mensajeFeedback.className = `feedback feedback-${tipo}`;
 }
 
-function registrarEnHistorial(estudiante) {
+function registrarEnHistorial(instrumento, accion) {
     let estadoRegistro = "Nuevo ingreso";
 
-    if (estudiantesEvaluados.includes(estudiante.nombre)) {
-        const indiceExistente = estudiantesEvaluados.indexOf(estudiante.nombre);
-        estadoRegistro = "Ya figuraba en posición " + indiceExistente;
+    if (historialInstrumentos.includes(instrumento.categoria)) {
+        const indiceExistente = historialInstrumentos.indexOf(instrumento.categoria);
+        estadoRegistro = "Categoría previa en posición " + indiceExistente;
     }
 
-    estudiantesEvaluados.unshift(estudiante.nombre);
-    const estudianteEliminado = estudiantesEvaluados.pop();
+    historialInstrumentos.unshift(instrumento.categoria);
+    const elementoEliminado = historialInstrumentos.pop();
 
-    estudiantesEvaluados.splice(
+    historialInstrumentos.splice(
         0,
         1,
-        `${estudiante.nombre} - ${estudiante.materia} (${estudiante.condicion})`
+        `${accion}: ${instrumento.nombre} (${formatearPrecio(instrumento.precio)})`
     );
 
-    return { estadoRegistro, estudianteEliminado };
+    return { estadoRegistro, elementoEliminado };
 }
 
-function renderizarHistorial(listaNombres) {
+function renderizarHistorial(listaRegistros) {
     let contenido = "";
 
-    for (const registro of listaNombres) {
+    for (const registro of listaRegistros) {
         contenido += `<li>${registro}</li>`;
     }
 
     listaHistorial.innerHTML = contenido;
 }
 
-function renderizarEstadisticas(listaObjetos) {
-    const totalEstudiantes = listaObjetos.length;
-    const totalExamenes = listaObjetos.reduce(
-        (acumulador, estudiante) => acumulador + estudiante.cantidadExamenes,
+function renderizarEstadisticas(listaObjetos, listaCarrito) {
+    const totalInstrumentos = listaObjetos.length;
+    const stockTotal = listaObjetos.reduce(
+        (acumulador, instrumento) => acumulador + instrumento.stock,
         0
     );
-    const sumaPromedios = listaObjetos.reduce(
-        (acumulador, estudiante) => acumulador + estudiante.promedio,
+    const valorInventario = listaObjetos.reduce(
+        (acumulador, instrumento) => acumulador + instrumento.precio * instrumento.stock,
         0
     );
-    const promedioGeneral = totalEstudiantes > 0 ? calcularPromedio(sumaPromedios, totalEstudiantes) : 0;
-    const cantidadPromocionados = listaObjetos.filter(
-        (estudiante) => estudiante.condicion === "Promocionado"
-    ).length;
+    const unidadesEnCarrito = listaCarrito.reduce(
+        (acumulador, item) => acumulador + item.cantidad,
+        0
+    );
 
     panelEstadisticas.innerHTML = `
         <div class="dato-estadistica">
-            <span>Estudiantes</span>
-            <strong>${totalEstudiantes}</strong>
+            <span>Instrumentos</span>
+            <strong>${totalInstrumentos}</strong>
         </div>
         <div class="dato-estadistica">
-            <span>Exámenes totales</span>
-            <strong>${totalExamenes}</strong>
+            <span>Stock total</span>
+            <strong>${stockTotal}</strong>
         </div>
         <div class="dato-estadistica">
-            <span>Promedio del curso</span>
-            <strong>${promedioGeneral.toFixed(2)}</strong>
+            <span>Valor inventario</span>
+            <strong>${formatearPrecio(valorInventario)}</strong>
         </div>
         <div class="dato-estadistica">
-            <span>Promocionados</span>
-            <strong>${cantidadPromocionados}</strong>
+            <span>En carrito</span>
+            <strong>${unidadesEnCarrito}</strong>
         </div>
     `;
 }
 
-function renderizarEstudiantes(listaObjetos) {
-    contenedorEstudiantes.innerHTML = "";
+function renderizarCatalogo(listaObjetos) {
+    contenedorInstrumentos.innerHTML = "";
 
     if (listaObjetos.length === 0) {
-        contenedorEstudiantes.innerHTML = `<p class="mensaje-vacio">No hay estudiantes que coincidan con el criterio actual.</p>`;
+        contenedorInstrumentos.innerHTML = `<p class="mensaje-vacio">No hay instrumentos que coincidan con la búsqueda actual.</p>`;
         return;
     }
 
-    const tarjetasHtml = listaObjetos.map((estudiante) => {
-        const { id, nombre, materia, cantidadExamenes, promedio, condicion } = estudiante;
-        const claseEstado = obtenerClaseCondicion(condicion);
+    const tarjetasHtml = listaObjetos.map((instrumento) => {
+        const { id, nombre, categoria, precio, stock, estadoStock } = instrumento;
+        const claseEstado = obtenerClaseEstado(estadoStock);
+        const atributoDeshabilitado = stock === 0 ? "disabled" : "";
 
         return `
-            <article class="tarjeta-estudiante">
-                <div class="cabecera-estudiante">
+            <article class="tarjeta-instrumento">
+                <div class="cabecera-instrumento">
                     <h3>${nombre}</h3>
-                    <span class="etiqueta-condicion ${claseEstado}">${condicion}</span>
+                    <span class="etiqueta-estado ${claseEstado}">${estadoStock}</span>
                 </div>
-                <div class="datos-estudiante">
+                <div class="datos-instrumento">
                     <p>ID: <strong>#${id}</strong></p>
-                    <p>Materia: <strong>${materia}</strong></p>
-                    <p>Exámenes evaluados: <strong>${cantidadExamenes}</strong></p>
-                    <p>Promedio final: <strong>${promedio.toFixed(2)}</strong></p>
+                    <p>Categoría: <strong>${categoria}</strong></p>
+                    <p>Stock disponible: <strong>${stock}</strong></p>
+                    <p class="precio-destacado">${formatearPrecio(precio)}</p>
                 </div>
-                <div class="acciones-estudiante">
-                    <input
-                        type="number"
-                        min="1"
-                        max="10"
-                        class="input-nota-rapida"
-                        data-id="${id}"
-                        placeholder="Nota"
-                    >
-                    <button type="button" class="btn-primario btn-sumar-nota" data-id="${id}">+ Nota</button>
-                    <button type="button" class="btn-peligro btn-eliminar" data-id="${id}">Eliminar</button>
+                <div class="acciones-instrumento">
+                    <button type="button" class="btn-primario btn-agregar-carrito" data-id="${id}" ${atributoDeshabilitado}>
+                        + Carrito
+                    </button>
+                    <button type="button" class="btn-peligro btn-eliminar" data-id="${id}">
+                        Eliminar
+                    </button>
                 </div>
             </article>
         `;
     });
 
-    contenedorEstudiantes.innerHTML = tarjetasHtml.join("");
+    contenedorInstrumentos.innerHTML = tarjetasHtml.join("");
     vincularEventosTarjetas();
 }
 
+function renderizarCarrito(listaCarrito) {
+    contenedorCarrito.innerHTML = "";
+
+    if (listaCarrito.length === 0) {
+        contenedorCarrito.innerHTML = `<p class="mensaje-vacio">Tu carrito está vacío. Agregá instrumentos desde el catálogo.</p>`;
+        resumenCarrito.innerHTML = `<span>Total a pagar (0 unidades):</span><strong>$0</strong>`;
+        return;
+    }
+
+    const itemsHtml = listaCarrito.map((item) => {
+        const { id, nombre, categoria, precio, cantidad } = item;
+        const subtotal = precio * cantidad;
+
+        return `
+            <div class="item-carrito">
+                <div class="info-item-carrito">
+                    <h3>${nombre}</h3>
+                    <p>${categoria} | Precio unitario: ${formatearPrecio(precio)} | Cantidad: ${cantidad}</p>
+                </div>
+                <div class="acciones-item-carrito">
+                    <span class="subtotal-item">${formatearPrecio(subtotal)}</span>
+                    <button type="button" class="btn-peligro btn-quitar-carrito" data-id="${id}">Quitar 1</button>
+                </div>
+            </div>
+        `;
+    });
+
+    const totalUnidades = listaCarrito.reduce((acumulador, item) => acumulador + item.cantidad, 0);
+    const totalPagar = listaCarrito.reduce((acumulador, item) => acumulador + item.precio * item.cantidad, 0);
+
+    contenedorCarrito.innerHTML = itemsHtml.join("");
+    resumenCarrito.innerHTML = `
+        <span>Total a pagar (${totalUnidades} unidades):</span>
+        <strong>${formatearPrecio(totalPagar)}</strong>
+    `;
+
+    vincularEventosCarrito();
+}
+
 function vincularEventosTarjetas() {
-    const botonesSumar = document.querySelectorAll(".btn-sumar-nota");
+    const botonesAgregar = document.querySelectorAll(".btn-agregar-carrito");
     const botonesEliminar = document.querySelectorAll(".btn-eliminar");
 
-    botonesSumar.forEach((boton) => {
+    botonesAgregar.forEach((boton) => {
         boton.addEventListener("click", (event) => {
-            const idEstudiante = Number(event.target.dataset.id);
-            sumarNotaRapida(idEstudiante);
+            const idInstrumento = Number(event.target.dataset.id);
+            agregarAlCarrito(idInstrumento);
         });
     });
 
     botonesEliminar.forEach((boton) => {
         boton.addEventListener("click", (event) => {
-            const idEstudiante = Number(event.target.dataset.id);
-            eliminarEstudiante(idEstudiante);
+            const idInstrumento = Number(event.target.dataset.id);
+            eliminarInstrumento(idInstrumento);
         });
     });
 }
 
-// Lógica de interacción, filtros y eventos
-function obtenerEstudiantesFiltrados() {
-    const consulta = inputBusqueda.value.trim().toLowerCase();
-    const promedioTexto = inputPromedioMinimo.value.trim();
-    const promedioMinimo = Number(promedioTexto);
+function vincularEventosCarrito() {
+    const botonesQuitar = document.querySelectorAll(".btn-quitar-carrito");
 
-    return estudiantesObjetos.filter((estudiante) => {
+    botonesQuitar.forEach((boton) => {
+        boton.addEventListener("click", (event) => {
+            const idInstrumento = Number(event.target.dataset.id);
+            quitarDelCarrito(idInstrumento);
+        });
+    });
+}
+
+// Lógica de interacción, carrito, filtros y eventos
+function obtenerInstrumentosFiltrados() {
+    const consulta = inputBusqueda.value.trim().toLowerCase();
+    const precioTexto = inputPrecioMaximo.value.trim();
+    const precioMaximo = Number(precioTexto);
+
+    return catalogoInstrumentos.filter((instrumento) => {
         const coincideTexto =
             consulta === "" ||
-            estudiante.nombre.toLowerCase().includes(consulta) ||
-            estudiante.materia.toLowerCase().includes(consulta) ||
-            String(estudiante.id) === consulta;
+            instrumento.nombre.toLowerCase().includes(consulta) ||
+            instrumento.categoria.toLowerCase().includes(consulta) ||
+            String(instrumento.id) === consulta;
 
-        const coincidePromedio =
-            promedioTexto === "" ||
-            isNaN(promedioMinimo) ||
-            estudiante.promedio >= promedioMinimo;
+        const coincidePrecio =
+            precioTexto === "" ||
+            isNaN(precioMaximo) ||
+            instrumento.precio <= precioMaximo;
 
-        return coincideTexto && coincidePromedio;
+        return coincideTexto && coincidePrecio;
     });
 }
 
 function actualizarVista() {
-    renderizarEstadisticas(estudiantesObjetos);
-    renderizarHistorial(estudiantesEvaluados);
-    renderizarEstudiantes(obtenerEstudiantesFiltrados());
+    renderizarEstadisticas(catalogoInstrumentos, carritoCompras);
+    renderizarHistorial(historialInstrumentos);
+    renderizarCatalogo(obtenerInstrumentosFiltrados());
+    renderizarCarrito(carritoCompras);
 }
 
 function manejarEnvioFormulario(event) {
     event.preventDefault();
 
-    const nombreEstudiante = inputNombre.value.trim();
-    const opcionMateria = Number(selectMateria.value);
-    const notasIngresadas = parsearNotas(inputNotas.value);
+    const nombreInstrumento = inputNombre.value.trim();
+    const opcionCategoria = Number(selectCategoria.value);
+    const precioValor = inputPrecio.value.trim();
+    const stockValor = inputStock.value.trim();
+    const precio = Number(precioValor);
+    const stock = Number(stockValor);
 
-    if (nombreEstudiante === "") {
-        mostrarFeedback("Error: debés ingresar un nombre válido.", "error");
+    if (nombreInstrumento === "") {
+        mostrarFeedback("Error: debés ingresar un nombre válido para el instrumento.", "error");
         return;
     }
 
-    if (notasIngresadas === null) {
-        mostrarFeedback("Error: ingresá entre 1 y 10 notas enteras (del 1 al 10) separadas por coma.", "error");
+    if (precioValor === "" || isNaN(precio) || precio <= 0) {
+        mostrarFeedback("Error: ingresá un precio numérico mayor a 0.", "error");
         return;
     }
 
-    const { cantidadExamenes, sumaNotas } = notasIngresadas;
-    const estudianteExistente = buscarEstudianteObjeto(estudiantesObjetos, nombreEstudiante);
+    if (stockValor === "" || isNaN(stock) || stock % 1 !== 0 || stock < 1 || stock > 100) {
+        mostrarFeedback("Error: ingresá un stock entero entre 1 y 100.", "error");
+        return;
+    }
 
-    if (estudianteExistente !== null) {
-        estudianteExistente.agregarExamenes(cantidadExamenes, sumaNotas);
-        const { estadoRegistro, estudianteEliminado } = registrarEnHistorial(estudianteExistente);
+    const instrumentoExistente = buscarInstrumentoObjeto(catalogoInstrumentos, nombreInstrumento);
+
+    if (instrumentoExistente !== null) {
+        instrumentoExistente.precio = precio;
+        instrumentoExistente.agregarStock(stock);
+        const { estadoRegistro, elementoEliminado } = registrarEnHistorial(instrumentoExistente, "Stock actualizado");
 
         mostrarFeedback(
-            `Actualizado: ${estudianteExistente.obtenerResumen()} | ${estadoRegistro} | Salió del historial: ${estudianteEliminado}.`,
+            `Actualizado: ${instrumentoExistente.obtenerResumen()} | ${estadoRegistro} | Salió del historial: ${elementoEliminado}.`,
             "exito"
         );
     } else {
-        const materia = obtenerMateria(opcionMateria);
-        const nuevoEstudiante = new Estudiante(
+        const categoria = obtenerCategoria(opcionCategoria);
+        const nuevoInstrumento = new Instrumento(
             proximoId,
-            nombreEstudiante,
-            materia,
-            cantidadExamenes,
-            sumaNotas
+            nombreInstrumento,
+            categoria,
+            precio,
+            stock
         );
-        nuevoEstudiante.calcularEvaluacion();
+        nuevoInstrumento.actualizarEstadoStock();
         proximoId++;
 
-        estudiantesObjetos.push(nuevoEstudiante);
-        const { estadoRegistro, estudianteEliminado } = registrarEnHistorial(nuevoEstudiante);
+        catalogoInstrumentos.push(nuevoInstrumento);
+        const { estadoRegistro, elementoEliminado } = registrarEnHistorial(nuevoInstrumento, "Nuevo");
 
         mostrarFeedback(
-            `Registrado: ${nuevoEstudiante.obtenerResumen()} | ${estadoRegistro} | Salió del historial: ${estudianteEliminado}.`,
+            `Agregado: ${nuevoInstrumento.obtenerResumen()} | ${estadoRegistro} | Salió del historial: ${elementoEliminado}.`,
             "exito"
         );
     }
 
-    formularioEstudiante.reset();
+    formularioInstrumento.reset();
     actualizarVista();
 }
 
-function sumarNotaRapida(idEstudiante) {
-    const inputNota = document.querySelector(`.input-nota-rapida[data-id="${idEstudiante}"]`);
-    const valor = inputNota.value.trim();
-    const nota = Number(valor);
+function agregarAlCarrito(idInstrumento) {
+    const instrumento = catalogoInstrumentos.find((item) => item.id === idInstrumento);
 
-    if (valor === "" || isNaN(nota) || nota % 1 !== 0 || nota < 1 || nota > 10) {
-        mostrarFeedback("Error: ingresá una nota entera entre 1 y 10 en la tarjeta del estudiante.", "error");
+    if (instrumento === undefined) {
         return;
     }
 
-    const estudiante = estudiantesObjetos.find((item) => item.id === idEstudiante);
+    const stockDescontado = instrumento.descontarStock(1);
 
-    if (estudiante !== undefined) {
-        estudiante.agregarExamenes(1, nota);
-        registrarEnHistorial(estudiante);
-        mostrarFeedback(`Nota ${nota} sumada a ${estudiante.nombre}. Nuevo promedio: ${estudiante.promedio.toFixed(2)} (${estudiante.condicion}).`, "exito");
-        actualizarVista();
+    if (!stockDescontado) {
+        mostrarFeedback(`No queda stock disponible de ${instrumento.nombre}.`, "error");
+        return;
     }
+
+    const itemExistente = carritoCompras.find((item) => item.id === idInstrumento);
+
+    if (itemExistente !== undefined) {
+        itemExistente.cantidad++;
+    } else {
+        carritoCompras.push({
+            id: instrumento.id,
+            nombre: instrumento.nombre,
+            categoria: instrumento.categoria,
+            precio: instrumento.precio,
+            cantidad: 1
+        });
+    }
+
+    registrarEnHistorial(instrumento, "Al carrito");
+    mostrarFeedback(`Se agregó "${instrumento.nombre}" (${formatearPrecio(instrumento.precio)}) al carrito.`, "exito");
+    actualizarVista();
 }
 
-function eliminarEstudiante(idEstudiante) {
-    const estudiante = estudiantesObjetos.find((item) => item.id === idEstudiante);
+function quitarDelCarrito(idInstrumento) {
+    const itemCarrito = carritoCompras.find((item) => item.id === idInstrumento);
 
-    if (estudiante === undefined) {
+    if (itemCarrito === undefined) {
         return;
     }
 
-    const indice = estudiantesObjetos.indexOf(estudiante);
-    estudiantesObjetos.splice(indice, 1);
+    const instrumentoCatalogo = catalogoInstrumentos.find((item) => item.id === idInstrumento);
 
-    mostrarFeedback(`Se eliminó a ${estudiante.nombre} (ID #${estudiante.id}) del listado.`, "info");
+    if (instrumentoCatalogo !== undefined) {
+        instrumentoCatalogo.agregarStock(1);
+    }
+
+    if (itemCarrito.cantidad > 1) {
+        itemCarrito.cantidad--;
+    } else {
+        const indice = carritoCompras.indexOf(itemCarrito);
+        carritoCompras.splice(indice, 1);
+    }
+
+    mostrarFeedback(`Se quitó 1 unidad de "${itemCarrito.nombre}" del carrito.`, "info");
+    actualizarVista();
+}
+
+function vaciarCarrito() {
+    if (carritoCompras.length === 0) {
+        mostrarFeedback("El carrito ya está vacío.", "info");
+        return;
+    }
+
+    carritoCompras.forEach((item) => {
+        const instrumentoCatalogo = catalogoInstrumentos.find((prod) => prod.id === item.id);
+        if (instrumentoCatalogo !== undefined) {
+            instrumentoCatalogo.agregarStock(item.cantidad);
+        }
+    });
+
+    carritoCompras.splice(0, carritoCompras.length);
+    mostrarFeedback("Carrito vaciado. Se restauró el stock al catálogo.", "info");
+    actualizarVista();
+}
+
+function finalizarCompra() {
+    if (carritoCompras.length === 0) {
+        mostrarFeedback("Error: agregá al menos un instrumento antes de finalizar la compra.", "error");
+        return;
+    }
+
+    const totalCompra = carritoCompras.reduce(
+        (acumulador, item) => acumulador + item.precio * item.cantidad,
+        0
+    );
+    const totalUnidades = carritoCompras.reduce(
+        (acumulador, item) => acumulador + item.cantidad,
+        0
+    );
+
+    carritoCompras.splice(0, carritoCompras.length);
+    mostrarFeedback(
+        `¡Compra confirmada! Adquiriste ${totalUnidades} instrumento(s) por un total de ${formatearPrecio(totalCompra)}.`,
+        "exito"
+    );
+    actualizarVista();
+}
+
+function eliminarInstrumento(idInstrumento) {
+    const instrumento = catalogoInstrumentos.find((item) => item.id === idInstrumento);
+
+    if (instrumento === undefined) {
+        return;
+    }
+
+    const indiceCatalogo = catalogoInstrumentos.indexOf(instrumento);
+    catalogoInstrumentos.splice(indiceCatalogo, 1);
+
+    const itemCarrito = carritoCompras.find((item) => item.id === idInstrumento);
+    if (itemCarrito !== undefined) {
+        const indiceCarrito = carritoCompras.indexOf(itemCarrito);
+        carritoCompras.splice(indiceCarrito, 1);
+    }
+
+    mostrarFeedback(`Se eliminó "${instrumento.nombre}" (ID #${instrumento.id}) del catálogo.`, "info");
     actualizarVista();
 }
 
 function manejarFiltroTeclado() {
-    const filtrados = obtenerEstudiantesFiltrados();
-    const hayResultados = filtrados.some((estudiante) => estudiante.id > 0);
+    const filtrados = obtenerInstrumentosFiltrados();
+    const hayResultados = filtrados.some((instrumento) => instrumento.id > 0);
 
-    renderizarEstudiantes(filtrados);
+    renderizarCatalogo(filtrados);
 
-    if (inputBusqueda.value.trim() === "" && inputPromedioMinimo.value.trim() === "") {
-        mostrarFeedback(`Mostrando todos los estudiantes (${estudiantesObjetos.length}).`, "info");
+    if (inputBusqueda.value.trim() === "" && inputPrecioMaximo.value.trim() === "") {
+        mostrarFeedback(`Mostrando todos los instrumentos (${catalogoInstrumentos.length}).`, "info");
     } else if (hayResultados) {
-        mostrarFeedback(`Filtro activo: se encontraron ${filtrados.length} estudiante(s).`, "info");
+        mostrarFeedback(`Filtro activo: se encontraron ${filtrados.length} instrumento(s).`, "info");
     } else {
-        mostrarFeedback("Filtro activo: ningún estudiante coincide con la búsqueda.", "error");
+        mostrarFeedback("Filtro activo: ningún instrumento coincide con la búsqueda.", "error");
     }
 }
 
 function limpiarFiltros() {
     inputBusqueda.value = "";
-    inputPromedioMinimo.value = "";
-    renderizarEstudiantes(estudiantesObjetos);
-    mostrarFeedback(`Filtros limpiados. Mostrando ${estudiantesObjetos.length} estudiante(s).`, "info");
+    inputPrecioMaximo.value = "";
+    renderizarCatalogo(catalogoInstrumentos);
+    mostrarFeedback(`Filtros limpiados. Mostrando ${catalogoInstrumentos.length} instrumento(s).`, "info");
 }
 
 // Registro de eventos globales e inicialización
-formularioEstudiante.addEventListener("submit", manejarEnvioFormulario);
+formularioInstrumento.addEventListener("submit", manejarEnvioFormulario);
 inputBusqueda.addEventListener("keyup", manejarFiltroTeclado);
 inputBusqueda.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
         limpiarFiltros();
     }
 });
-inputPromedioMinimo.addEventListener("keyup", manejarFiltroTeclado);
-inputPromedioMinimo.addEventListener("change", manejarFiltroTeclado);
+inputPrecioMaximo.addEventListener("keyup", manejarFiltroTeclado);
+inputPrecioMaximo.addEventListener("change", manejarFiltroTeclado);
 btnLimpiarFiltros.addEventListener("click", limpiarFiltros);
+btnVaciarCarrito.addEventListener("click", vaciarCarrito);
+btnFinalizarCompra.addEventListener("click", finalizarCompra);
 
 actualizarVista();

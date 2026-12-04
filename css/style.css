@@ -8,6 +8,7 @@
     --primario: #3b82f6;
     --primario-hover: #2563eb;
     --exito: #10b981;
+    --exito-hover: #059669;
     --advertencia: #f59e0b;
     --peligro: #ef4444;
     --peligro-hover: #dc2626;
@@ -28,7 +29,7 @@ body {
 }
 
 .encabezado {
-    max-width: 980px;
+    max-width: 1020px;
     margin: 0 auto 24px;
     text-align: center;
 }
@@ -44,7 +45,7 @@ body {
 }
 
 .contenedor-principal {
-    max-width: 980px;
+    max-width: 1020px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -65,7 +66,7 @@ body {
 
 .formulario {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
     gap: 14px;
     align-items: end;
 }
@@ -101,10 +102,15 @@ button {
     border: none;
     border-radius: 6px;
     padding: 10px 14px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .btn-primario {
@@ -112,8 +118,17 @@ button {
     color: #ffffff;
 }
 
-.btn-primario:hover {
+.btn-primario:hover:not(:disabled) {
     background-color: var(--primario-hover);
+}
+
+.btn-exito {
+    background-color: var(--exito);
+    color: #ffffff;
+}
+
+.btn-exito:hover:not(:disabled) {
+    background-color: var(--exito-hover);
 }
 
 .btn-secundario {
@@ -121,7 +136,7 @@ button {
     color: var(--texto-principal);
 }
 
-.btn-secundario:hover {
+.btn-secundario:hover:not(:disabled) {
     background-color: #475569;
 }
 
@@ -130,7 +145,7 @@ button {
     color: #ffffff;
 }
 
-.btn-peligro:hover {
+.btn-peligro:hover:not(:disabled) {
     background-color: var(--peligro-hover);
 }
 
@@ -160,7 +175,7 @@ button {
 
 .grilla-estadisticas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 12px;
 }
 
@@ -180,7 +195,7 @@ button {
 }
 
 .dato-estadistica strong {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     color: var(--texto-principal);
 }
 
@@ -197,10 +212,15 @@ button {
     margin-bottom: 0;
 }
 
-.controles-filtro {
+.controles-filtro,
+.controles-carrito {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    align-items: center;
+}
+
+.controles-filtro {
     flex: 1;
     justify-content: flex-end;
 }
@@ -210,17 +230,17 @@ button {
     flex: 1;
 }
 
-.controles-filtro #input-promedio-minimo {
-    width: 115px;
+.controles-filtro #input-precio-maximo {
+    width: 135px;
 }
 
-.grilla-estudiantes {
+.grilla-instrumentos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 14px;
 }
 
-.tarjeta-estudiante {
+.tarjeta-instrumento {
     background-color: var(--fondo-item);
     border: 1px solid var(--borde-suave);
     border-radius: 8px;
@@ -230,73 +250,128 @@ button {
     gap: 10px;
 }
 
-.cabecera-estudiante {
+.cabecera-instrumento {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
 }
 
-.cabecera-estudiante h3 {
-    font-size: 1.05rem;
+.cabecera-instrumento h3 {
+    font-size: 1.02rem;
 }
 
-.etiqueta-condicion {
-    font-size: 0.75rem;
+.etiqueta-estado {
+    font-size: 0.72rem;
     font-weight: 700;
     padding: 3px 8px;
     border-radius: 999px;
+    white-space: nowrap;
 }
 
-.estado-promocionado {
+.estado-disponible {
     background-color: rgba(16, 185, 129, 0.2);
     color: #34d399;
 }
 
-.estado-aprobado {
+.estado-pocas {
     background-color: rgba(245, 158, 11, 0.2);
     color: #fbbf24;
 }
 
-.estado-desaprobado {
+.estado-agotado {
     background-color: rgba(239, 68, 68, 0.2);
     color: #f87171;
 }
 
-.datos-estudiante p {
+.datos-instrumento p {
     font-size: 0.9rem;
     color: var(--texto-secundario);
 }
 
-.datos-estudiante strong {
+.datos-instrumento strong {
     color: var(--texto-principal);
 }
 
-.acciones-estudiante {
+.precio-destacado {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #60a5fa;
+    margin-top: 4px;
+}
+
+.acciones-instrumento {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     margin-top: auto;
     padding-top: 8px;
     border-top: 1px solid var(--borde-suave);
 }
 
-.input-nota-rapida {
-    width: 78px;
-    padding: 8px;
-    font-size: 0.85rem;
+.acciones-instrumento button {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    flex: 1;
 }
 
-.acciones-estudiante button {
-    padding: 8px 10px;
-    font-size: 0.82rem;
-    flex: 1;
+.lista-carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-carrito {
+    background-color: var(--fondo-item);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-item-carrito h3 {
+    font-size: 0.98rem;
+}
+
+.info-item-carrito p {
+    font-size: 0.86rem;
+    color: var(--texto-secundario);
+}
+
+.acciones-item-carrito {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.subtotal-item {
+    font-weight: 700;
+    color: #34d399;
+}
+
+.resumen-carrito {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--borde-suave);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.05rem;
+}
+
+.resumen-carrito strong {
+    color: #34d399;
+    font-size: 1.25rem;
 }
 
 .mensaje-vacio {
     grid-column: 1 / -1;
     text-align: center;
     color: var(--texto-secundario);
-    padding: 20px;
+    padding: 18px;
 }
 
 .lista-historial {
