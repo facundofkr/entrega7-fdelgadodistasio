@@ -1,0 +1,316 @@
+:root {
+    --fondo-pagina: #0f172a;
+    --fondo-tarjeta: #1e293b;
+    --fondo-item: #0f172a;
+    --borde-suave: #334155;
+    --texto-principal: #f1f5f9;
+    --texto-secundario: #94a3b8;
+    --primario: #3b82f6;
+    --primario-hover: #2563eb;
+    --exito: #10b981;
+    --advertencia: #f59e0b;
+    --peligro: #ef4444;
+    --peligro-hover: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fondo-pagina);
+    color: var(--texto-principal);
+    line-height: 1.5;
+    padding: 24px 16px 48px;
+}
+
+.encabezado {
+    max-width: 980px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.encabezado h1 {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+
+.encabezado p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+}
+
+.contenedor-principal {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tarjeta-seccion {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.tarjeta-seccion h2 {
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+}
+
+input,
+select {
+    background-color: var(--fondo-item);
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-suave);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--primario);
+    border-color: var(--primario);
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primario {
+    background-color: var(--primario);
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: var(--primario-hover);
+}
+
+.btn-secundario {
+    background-color: var(--borde-suave);
+    color: var(--texto-principal);
+}
+
+.btn-secundario:hover {
+    background-color: #475569;
+}
+
+.btn-peligro {
+    background-color: var(--peligro);
+    color: #ffffff;
+}
+
+.btn-peligro:hover {
+    background-color: var(--peligro-hover);
+}
+
+.feedback {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    border-left: 4px solid var(--primario);
+    background-color: rgba(59, 130, 246, 0.12);
+}
+
+.feedback-exito {
+    border-left-color: var(--exito);
+    background-color: rgba(16, 185, 129, 0.14);
+}
+
+.feedback-error {
+    border-left-color: var(--peligro);
+    background-color: rgba(239, 68, 68, 0.15);
+}
+
+.feedback-info {
+    border-left-color: var(--primario);
+    background-color: rgba(59, 130, 246, 0.12);
+}
+
+.grilla-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+.dato-estadistica {
+    background-color: var(--fondo-item);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+}
+
+.dato-estadistica span {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+}
+
+.dato-estadistica strong {
+    font-size: 1.4rem;
+    color: var(--texto-principal);
+}
+
+.barra-superior {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.barra-superior h2 {
+    margin-bottom: 0;
+}
+
+.controles-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.controles-filtro #input-busqueda {
+    min-width: 240px;
+    flex: 1;
+}
+
+.controles-filtro #input-promedio-minimo {
+    width: 115px;
+}
+
+.grilla-estudiantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+}
+
+.tarjeta-estudiante {
+    background-color: var(--fondo-item);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cabecera-estudiante {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.cabecera-estudiante h3 {
+    font-size: 1.05rem;
+}
+
+.etiqueta-condicion {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.estado-promocionado {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
+
+.estado-aprobado {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+}
+
+.estado-desaprobado {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.datos-estudiante p {
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+}
+
+.datos-estudiante strong {
+    color: var(--texto-principal);
+}
+
+.acciones-estudiante {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--borde-suave);
+}
+
+.input-nota-rapida {
+    width: 78px;
+    padding: 8px;
+    font-size: 0.85rem;
+}
+
+.acciones-estudiante button {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    flex: 1;
+}
+
+.mensaje-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--texto-secundario);
+    padding: 20px;
+}
+
+.lista-historial {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lista-historial li {
+    background-color: var(--fondo-item);
+    border: 1px solid var(--borde-suave);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.86rem;
+    color: var(--texto-secundario);
+}

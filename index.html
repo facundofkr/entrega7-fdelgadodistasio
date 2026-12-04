@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Calificaciones</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/main.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Simulador de Calificaciones</h1>
+        <p>Creado por F. Delgado Di Stasio -Coderhouse-</p>
+    </header>
+
+    <main class="contenedor-principal">
+        <section class="tarjeta-seccion">
+            <h2>Registrar o actualizar estudiante</h2>
+            <form id="formulario-estudiante" class="formulario">
+                <div class="campo">
+                    <label for="input-nombre">Nombre del estudiante</label>
+                    <input
+                        type="text"
+                        id="input-nombre"
+                        placeholder="Ej: Ana (existente) o Facundo (nuevo)"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="select-materia">Materia</label>
+                    <select id="select-materia">
+                        <option value="1">Matemática</option>
+                        <option value="2">Programación</option>
+                        <option value="3">Historia</option>
+                        <option value="4">Inglés</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="input-notas">Notas de exámenes (1 a 10, separadas por coma)</label>
+                    <input
+                        type="text"
+                        id="input-notas"
+                        placeholder="Ej: 8, 9 o una sola nota: 7"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button type="submit" id="btn-guardar" class="btn-primario">+ Evaluar estudiante</button>
+            </form>
+
+            <div id="mensaje-feedback" class="feedback feedback-info">
+                Cargá un estudiante nuevo o ingresá un nombre existente para sumarle exámenes.
+            </div>
+        </section>
+
+        <section class="tarjeta-seccion">
+            <h2>Estadísticas generales del curso</h2>
+            <div id="panel-estadisticas" class="grilla-estadisticas"></div>
+        </section>
+
+        <section class="tarjeta-seccion">
+            <div class="barra-superior">
+                <h2>Estudiantes evaluados</h2>
+                <div class="controles-filtro">
+                    <input
+                        type="text"
+                        id="input-busqueda"
+                        placeholder="Buscar por nombre, materia o ID (Esc limpia)..."
+                        autocomplete="off"
+                    >
+                    <input
+                        type="number"
+                        id="input-promedio-minimo"
+                        min="1"
+                        max="10"
+                        placeholder="Prom. mín."
+                    >
+                    <button type="button" id="btn-limpiar-filtros" class="btn-secundario">Limpiar</button>
+                </div>
+            </div>
+
+            <div id="contenedor-estudiantes" class="grilla-estudiantes"></div>
+        </section>
+
+        <section class="tarjeta-seccion">
+            <h2>Historial reciente de actividad</h2>
+            <ul id="lista-historial" class="lista-historial"></ul>
+        </section>
+    </main>
+</body>
+</html>
